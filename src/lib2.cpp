@@ -1,6 +1,6 @@
-#include <cmath>
-#include <algorithm>
+#include "lib.h"
 
+extern "C" {
 int GCF(int a, int b) {
     if (a < b) {
         std::swap(a, b);
@@ -20,4 +20,5 @@ float Pi(int k) {
         res += (i & 1 ? -1 : 1) * (1.0 / ((i + 1) * 2 - 1));
     }
     return res * 4;
+}
 }

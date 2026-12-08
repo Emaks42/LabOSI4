@@ -17,7 +17,7 @@
     #include <Windows.h>
     #include <corecrt_math_defines.h>
     #include <windows.h>
-    #include <processthreadsapi.h>
+    #include <libloaderapi.h>
 #elif defined(__unix__)
     #define OS_LINUX
     #include <stdint.h>
@@ -27,8 +27,7 @@
     #include <signal.h>
     #include <spawn.h>
     #include <string.h>
-    #include <sys/file.h>
-    #include <sys/mman.h>
+    #include <dlfcn.h>
 #endif
 
 #define all(v) v.begin(), v.end()

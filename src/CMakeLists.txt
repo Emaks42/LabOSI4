@@ -25,10 +25,17 @@ if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
   set(SOURCE_LIB os_interaction/Windows)
 endif ()
 
-add_executable(${CMAKE_PROJECT_NAME}_exe main.cpp)
+add_executable(${CMAKE_PROJECT_NAME}_static_link main_direct_link.cpp)
+add_executable(${CMAKE_PROJECT_NAME}_dynamic_link main_dynamic_link.cpp)
 
 include_directories(os_interaction/basic)
 include_directories(${SOURCE_LIB})
 
-add_library(${CMAKE_PROJECT_NAME}_lib ${SOURCE_LIB}/os.cpp)
-target_link_libraries(${CMAKE_PROJECT_NAME}_exe PRIVATE ${CMAKE_PROJECT_NAME}_lib)
+add_library(${CMAKE_PROJECT_NAME}_lib_static lib1.cpp)
+add_library(${CMAKE_PROJECT_NAME}_lib_dynamic ${SOURCE_LIB}/os.cpp)
+
+add_library(${CMAKE_PROJECT_NAME}_lib1 SHARED lib1.cpp)
+add_library(${CMAKE_PROJECT_NAME}_lib2 SHARED lib2.cpp)
+
+target_link_libraries(${CMAKE_PROJECT_NAME}_static_link PRIVATE ${CMAKE_PROJECT_NAME}_lib_static)
+target_link_libraries(${CMAKE_PROJECT_NAME}_dynamic_link PRIVATE ${CMAKE_PROJECT_NAME}_lib_dynamic)

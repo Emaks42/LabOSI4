@@ -5,17 +5,13 @@
 using BYTE = unsigned char;
 
 namespace os {
-struct LibraryHandleDummy { };
-typedef LibraryHandleDummy* LibraryHandle;
 
 class Library {
+    void* lib;
 public:
-    int pid = -1;
-    LibraryHandle handle = nullptr;
-    Library(int pid_, LibraryHandle handle_): pid(pid_), handle(handle_) {};
-    ~Library() {
-        delete handle;
-    }
+    Library(const std::string&);
+    void* load_function(const std::string&);
+    ~Library();
 };
 
 
